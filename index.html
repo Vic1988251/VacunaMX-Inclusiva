@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VacunaMX Inclusiva — Mockup (FIX)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .visually-hidden{position:absolute!important;left:-9999px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <img src="logo.svg" alt="Logotipo VacunaMX Inclusiva" width="36" height="36" />
+      <strong>VacunaMX Inclusiva</strong>
+    </div>
+    <div class="top-actions">
+      <label class="toggle" aria-live="polite">
+        <input type="checkbox" id="contrasteToggle" />
+        <span>Alto contraste</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="tamanoFuenteToggle" />
+        <span>Texto grande</span>
+      </label>
+      <select id="idiomaSelect" aria-label="Seleccionar idioma">
+        <option value="es" selected>Español</option>
+        <option value="en">English</option>
+        <option value="nah">Náhuatl</option>
+        <option value="oti">Otomí</option>
+        <option value="mxt">Mixteco</option>
+        <option value="my">Maya</option>
+      </select>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Pestañas principales">
+    <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="tab-dashboard" data-target="tab-dashboard" id="tabBtnDashboard">Panel</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tab-registro" data-target="tab-registro" id="tabBtnRegistro">Registro</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tab-aplicacion" data-target="tab-aplicacion" id="tabBtnAplicacion">Aplicación</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tab-seguimiento" data-target="tab-seguimiento" id="tabBtnSeguimiento">Seguimiento</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tab-ayuda" data-target="tab-ayuda" id="tabBtnAyuda">Ayuda</button>
+  </nav>
+
+  <main id="contenido" tabindex="-1">
+    <section class="tabpanel active" id="tab-dashboard" role="tabpanel" aria-labelledby="tabBtnDashboard">
+      <h1 class="visually-hidden">Panel general</h1>
+      <div class="grid-3">
+        <article class="card kpi" aria-live="polite">
+          <h2>Dosis aplicadas hoy</h2>
+          <p class="kpi-value" id="kpiHoy">4,312</p>
+          <p class="kpi-sub">Meta diaria: 5,800</p>
+        </article>
+        <article class="card kpi">
+          <h2>Citas agendadas</h2>
+          <p class="kpi-value" id="kpiCitas">6,980</p>
+          <p class="kpi-sub">Siguiente bloque: 14:00–16:00</p>
+        </article>
+        <article class="card kpi">
+          <h2>Reportes de reacciones</h2>
+          <p class="kpi-value" id="kpiReacciones">12</p>
+          <p class="kpi-sub">Últimas 24 h</p>
+        </article>
+      </div>
+
+      <article class="card">
+        <h2>Avance por entidad</h2>
+        <div class="progress-list" id="listaAvance" aria-live="polite">
+          <div class="progress-row">
+            <span class="label">CDMX</span>
+            <div class="bar"><span style="width:82%"></span></div>
+            <span class="value">82%</span>
+          </div>
+          <div class="progress-row">
+            <span class="label">Edomex</span>
+            <div class="bar"><span style="width:75%"></span></div>
+            <span class="value">75%</span>
+          </div>
+          <div class="progress-row">
+            <span class="label">Jalisco</span>
+            <div class="bar"><span style="width:69%"></span></div>
+            <span class="value">69%</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="tabpanel" id="tab-registro" role="tabpanel" aria-labelledby="tabBtnRegistro">
+      <h1>Registro ciudadano</h1>
+      <p>Registra a la persona para asignar cita y generar folio/QR. Este mockup es demostrativo.</p>
+      <form class="form" aria-describedby="ayudaRegistro">
+        <div class="grid-2">
+          <label>Nombre completo <input type="text" required placeholder="Nombre(s) Apellido(s)" /></label>
+          <label>CURP <input type="text" required maxlength="18" placeholder="XXXX000000XXXXXX00" /></label>
+          <label>Edad <input type="number" min="29" max="75" required placeholder="Ej. 45" /></label>
+          <label>Localidad / Estado <input type="text" required placeholder="Ej. Oaxaca, Oaxaca" /></label>
+          <label>Contacto (teléfono) <input type="tel" required placeholder="10 dígitos" /></label>
+          <label>Correo electrónico <input type="email" placeholder="opcional@correo.mx" /></label>
+        </div>
+        <fieldset>
+          <legend>Necesidades especiales</legend>
+          <div class="chips">
+            <label><input type="checkbox" /> Discapacidad visual</label>
+            <label><input type="checkbox" /> Discapacidad auditiva</label>
+            <label><input type="checkbox" /> Movilidad reducida</label>
+            <label><input type="checkbox" /> No habla español</label>
+          </div>
+          <label>Lengua preferente <input type="text" placeholder="Ej. Náhuatl" /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Condiciones médicas relevantes</legend>
+          <textarea rows="3" placeholder="Alergias, padecimientos, medicación actual"></textarea>
+        </fieldset>
+        <div class="actions">
+          <button type="button" class="btn primary" id="btnGenerarFolio">Generar cita y folio</button>
+          <button type="reset" class="btn">Limpiar</button>
+        </div>
+        <p id="ayudaRegistro" class="muted">Los datos en este prototipo no se guardan ni se envían; solo muestran la interacción.</p>
+      </form>
+      <div class="card qr" id="folioCard" hidden aria-live="polite">
+        <h2>Folio generado</h2>
+        <p id="folioTexto">Folio: —</p>
+        <img src="qr_placeholder.svg" alt="Código QR del folio" width="160" height="160" />
+        <p class="muted">Presenta este QR o el folio impreso el día de tu cita.</p>
+      </div>
+    </section>
+
+    <section class="tabpanel" id="tab-aplicacion" role="tabpanel" aria-labelledby="tabBtnAplicacion">
+      <h1>Aplicación de vacuna</h1>
+      <form class="form">
+        <div class="grid-3">
+          <label>Escanear/Ingresar folio <input type="text" id="folioInput" placeholder="Ej. VMX-2025-000123" /></label>
+          <label>Lote de vacuna <input type="text" id="loteInput" placeholder="Ej. PFZ-AB12" /></label>
+          <label>Fecha y hora <input type="datetime-local" id="fechaInput" /></label>
+        </div>
+        <fieldset>
+          <legend>Validaciones</legend>
+          <div class="chips">
+            <label><input type="checkbox" checked/> Identidad verificada</label>
+            <label><input type="checkbox" /> Consentimiento informado</label>
+            <label><input type="checkbox" /> Sin contraindicaciones</label>
+          </div>
+        </fieldset>
+        <div class="actions">
+          <button type="button" class="btn success" id="btnAplicar">Registrar aplicación</button>
+          <button type="button" class="btn" id="btnImprimirComprobante">Imprimir comprobante</button>
+        </div>
+      </form>
+      <div class="card success-banner" id="aplicacionOk" hidden aria-live="polite">
+        <p>✅ Dosis registrada correctamente.</p>
+      </div>
+    </section>
+
+    <section class="tabpanel" id="tab-seguimiento" role="tabpanel" aria-labelledby="tabBtnSeguimiento">
+      <h1>Seguimiento y reacciones</h1>
+      <form class="form">
+        <div class="grid-2">
+          <label>Folio <input type="text" placeholder="VMX-2025-000123" /></label>
+          <label>Fecha de aplicación <input type="date" /></label>
+        </div>
+        <fieldset>
+          <legend>Síntomas</legend>
+          <div class="chips">
+            <label><input type="checkbox" /> Fiebre</label>
+            <label><input type="checkbox" /> Dolor de cabeza</label>
+            <label><input type="checkbox" /> Dolor en el brazo</label>
+            <label><input type="checkbox" /> Náusea</label>
+            <label><input type="checkbox" /> Dificultad para respirar</label>
+          </div>
+          <label>Descripción <textarea rows="3" placeholder="Describe los síntomas, intensidad y duración"></textarea></label>
+        </fieldset>
+        <div class="actions">
+          <button type="button" class="btn warning" id="btnEscalar">Escalar a médico</button>
+          <button type="button" class="btn" id="btnEnviarSMS">Enviar SMS de autocuidado</button>
+        </div>
+      </form>
+      <div class="grid-2">
+        <article class="card">
+          <h2>Línea gratuita</h2>
+          <p><strong>800-VACUNA-MX</strong> (24/7). Atención en español, lengua de señas y lenguas indígenas.</p>
+        </article>
+        <article class="card">
+          <h2>Estado de casos</h2>
+          <ul class="bullets">
+            <li>Casos monitoreo: <strong id="casosMonitoreo">0</strong></li>
+            <li>Casos escalados: <strong id="casosEscalados">0</strong></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="tabpanel" id="tab-ayuda" role="tabpanel" aria-labelledby="tabBtnAyuda">
+      <h1>Ayuda y accesibilidad</h1>
+      <details><summary>Atención a personas con discapacidad visual</summary><p>Material en braille, lectura por voz, guías táctiles y acompañamiento.</p></details>
+      <details><summary>Atención a personas con discapacidad auditiva</summary><p>Videos con LSM y subtítulos, chat escrito y pictogramas.</p></details>
+      <details><summary>Atención a movilidad reducida</summary><p>Rampas, espacios preferentes, vacunación a domicilio y transporte adaptado.</p></details>
+      <details><summary>Atención a hablantes de lenguas indígenas</summary><p>Intérpretes locales y materiales traducidos.</p></details>
+      <details><summary>Modo sin conexión</summary><p>Captura datos sin internet y sincroniza cuando haya conectividad.</p></details>
+      <article class="card notice"><p>Prototipo estático sin backend (demostración).</p></article>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <p>© 2025 VacunaMX Inclusiva · Prototipo educativo</p>
+  </footer>
+
+  <script>
+  (function(){
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const panels = Array.from(document.querySelectorAll('.tabpanel'));
+    const tablist = document.querySelector('.tabs');
+
+    function activate(id, focusPanel=true){
+      // tabs
+      tabs.forEach(t => {
+        const selected = t.dataset.target === id;
+        t.classList.toggle('active', selected);
+        t.setAttribute('aria-selected', selected ? 'true' : 'false');
+        t.tabIndex = selected ? 0 : -1;
+      });
+      // panels
+      panels.forEach(p => {
+        p.classList.toggle('active', p.id === id);
+      });
+      if(focusPanel){
+        const activePanel = document.getElementById(id);
+        if(activePanel){ activePanel.focus({preventScroll:true}); }
+      }
+      // update hash (for deep-link)
+      if(location.hash !== '#' + id){ history.replaceState(null, '', '#' + id); }
+    }
+
+    // Click handler (event delegation)
+    tablist.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab');
+      if(!btn) return;
+      const id = btn.dataset.target || btn.getAttribute('aria-controls');
+      if(!id) return;
+      activate(id, false);
+    });
+
+    // Keyboard navigation
+    tablist.addEventListener('keydown', (e) => {
+      const current = document.activeElement;
+      if(!current.classList.contains('tab')) return;
+      let i = tabs.indexOf(current);
+      if(e.key === 'ArrowRight'){ i = (i+1) % tabs.length; tabs[i].focus(); e.preventDefault(); }
+      if(e.key === 'ArrowLeft'){ i = (i-1+tabs.length) % tabs.length; tabs[i].focus(); e.preventDefault(); }
+      if(e.key === 'Home'){ tabs[0].focus(); e.preventDefault(); }
+      if(e.key === 'End'){ tabs[tabs.length-1].focus(); e.preventDefault(); }
+      if(e.key === 'Enter' || e.key === ' '){ const id = current.dataset.target; activate(id); e.preventDefault(); }
+    });
+
+    // High contrast / font size
+    document.getElementById('contrasteToggle').addEventListener('change', (e) => {
+      document.documentElement.classList.toggle('alto-contraste', e.target.checked);
+    });
+    document.getElementById('tamanoFuenteToggle').addEventListener('change', (e) => {
+      document.documentElement.classList.toggle('font-grande', e.target.checked);
+    });
+
+    // Mock interactions
+    const btnGenerarFolio = document.getElementById('btnGenerarFolio');
+    const folioCard = document.getElementById('folioCard');
+    const folioTexto = document.getElementById('folioTexto');
+    if(btnGenerarFolio){
+      btnGenerarFolio.addEventListener('click', () => {
+        const folio = 'VMX-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random()*999999)).padStart(6,'0');
+        folioTexto.textContent = 'Folio: ' + folio;
+        folioCard.hidden = false;
+        activate('tab-registro', false);
+        window.scrollTo({top: folioCard.offsetTop - 80, behavior: 'smooth'});
+      });
+    }
+    const ok = document.getElementById('aplicacionOk');
+    const btnAplicar = document.getElementById('btnAplicar');
+    if(btnAplicar){
+      btnAplicar.addEventListener('click', () => {
+        ok.hidden = false; setTimeout(()=> ok.hidden = true, 3000);
+      });
+    }
+    document.getElementById('btnImprimirComprobante').addEventListener('click', () => window.print());
+
+    const casosMonitoreo = document.getElementById('casosMonitoreo');
+    const casosEscalados = document.getElementById('casosEscalados');
+    document.getElementById('btnEscalar').addEventListener('click', () => {
+      casosEscalados.textContent = String(parseInt(casosEscalados.textContent,10)+1);
+      alert('Caso escalado a médico (demo).');
+    });
+    document.getElementById('btnEnviarSMS').addEventListener('click', () => {
+      casosMonitoreo.textContent = String(parseInt(casosMonitoreo.textContent,10)+1);
+      alert('SMS de autocuidado enviado (demo).');
+    });
+
+    // On load: activate from hash or default
+    const initial = location.hash ? location.hash.substring(1) : 'tab-dashboard';
+    activate(initial, false);
+  })();
+  </script>
+</body>
+</html>
